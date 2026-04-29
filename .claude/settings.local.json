@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/edithmireles/.nvm/versions/node/**)",
+      "Read(//usr/local/bin/**)",
+      "Bash(brew list *)"
+    ]
+  }
+}
