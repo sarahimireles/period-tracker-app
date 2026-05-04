@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Settings {
+  id             Int      @id @default(1)
+  name           String   @default("User")
+  cycleLength    Int      @default(28)
+  periodLength   Int      @default(5)
+  cycleStartDate DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model PeriodLog {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @unique @db.Date
+  flow      String
+  createdAt DateTime @default(now())
+}
+
+model DailyLog {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @unique @db.Date
+  symptoms  Json     @default("{}")
+  moods     String[] @default([])
+  lifestyle Json     @default("{}")
+  notes     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model Medication {
+  id        Int               @id @default(autoincrement())
+  name      String
+  time      String
+  reminder  Boolean           @default(true)
+  color     String
+  icon      String
+  sortOrder Int               @default(0)
+  takenLog  MedicationTaken[]
+}
+
+model MedicationTaken {
+  id           Int        @id @default(autoincrement())
+  medication   Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  medicationId Int
+  date         DateTime   @db.Date
+  @@unique([medicationId, date])
+}
+
+model CycleHistory {
+  id           Int      @id @default(autoincrement())
+  startDate    DateTime @db.Date
+  length       Int
+  periodLength Int
+  createdAt    DateTime @default(now())
+}
