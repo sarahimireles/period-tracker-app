@@ -75,7 +75,7 @@ export function Modal({ open, onClose, title, titleId = 'modal-title', children,
   return createPortal(
     <div
       role="presentation"
-      className="fixed inset-0 z-50 flex flex-col justify-end"
+      className="fixed inset-0 z-50 flex flex-col justify-end md:items-center md:justify-center"
       onKeyDown={handleKeyDown}
     >
       {/* Backdrop */}
@@ -91,10 +91,10 @@ export function Modal({ open, onClose, title, titleId = 'modal-title', children,
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative bg-white rounded-t-2xl flex flex-col max-h-[90dvh] ${className}`}
+        className={`relative bg-white rounded-t-2xl flex flex-col max-h-[90dvh] md:rounded-2xl md:w-full md:max-w-lg md:shadow-2xl ${className}`}
       >
         {/* Drag handle */}
-        <div className="flex justify-center pt-3 pb-1" aria-hidden="true">
+        <div className="flex justify-center pt-3 pb-1 md:hidden" aria-hidden="true">
           <div className="w-9 h-1 bg-gray-200 rounded-full" />
         </div>
 

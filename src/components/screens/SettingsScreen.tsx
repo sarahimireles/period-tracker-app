@@ -33,7 +33,7 @@ export function SettingsScreen({ settings, phase }: SettingsScreenProps) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto pb-20 bg-off-white" id="main-content">
+    <div className="flex-1 overflow-y-auto pb-20 lg:pb-8 bg-off-white w-full lg:max-w-2xl lg:mx-auto" id="main-content">
       <header className="px-5 pt-5 pb-2">
         <h1 className="text-2xl font-bold text-dark">
           Settings <em className="font-serif not-italic" style={{ color: phase.accent }}>& Preferences</em>

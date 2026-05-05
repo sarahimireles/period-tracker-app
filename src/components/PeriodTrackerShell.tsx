@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { BottomNav } from './BottomNav';
+import { AppNav } from './AppNav';
 import { HomeScreen } from './screens/HomeScreen';
 import { CalendarScreen } from './screens/CalendarScreen';
 import { StatsScreen } from './screens/StatsScreen';
@@ -52,12 +52,12 @@ export function PeriodTrackerShell({
   return (
     <div
       id="app-shell"
-      className="relative w-full h-full flex flex-col overflow-hidden transition-colors duration-500"
+      className="relative w-full h-full flex flex-col lg:flex-row overflow-hidden transition-colors duration-500"
       style={{ backgroundColor: bgColor }}
     >
-      {/* Decorative blobs — home only */}
+      {/* Decorative blobs — home only, mobile/tablet only */}
       {activeTab === 'home' && (
-        <div aria-hidden="true">
+        <div aria-hidden="true" className="lg:hidden">
           <div
             className="absolute -top-10 -right-8 w-36 h-36 rounded-full opacity-40 pointer-events-none"
             style={{ backgroundColor: phase.blob }}
@@ -70,16 +70,21 @@ export function PeriodTrackerShell({
       )}
 
       {/* Live region for screen readers */}
-      <div
-        aria-live="polite"
-        aria-atomic="true"
-        className="sr-only"
-      >
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
         {phase.name}, day {cycleDay}
       </div>
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col overflow-hidden relative z-[1]">
+      {/* Sidebar nav — desktop only */}
+      <AppNav
+        variant="sidebar"
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onLogSymptom={() => setShowLogSymptom(true)}
+        phase={phase}
+      />
+
+      {/* Main content column */}
+      <div className="flex-1 flex flex-col overflow-hidden relative z-[1] lg:bg-[#fdf9f4]">
         {activeTab === 'home' && (
           <HomeScreen
             phase={phase}
@@ -118,14 +123,16 @@ export function PeriodTrackerShell({
         {activeTab === 'settings' && (
           <SettingsScreen settings={settings} phase={phase} />
         )}
-      </div>
 
-      {/* Bottom navigation */}
-      <BottomNav
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        onLogSymptom={() => setShowLogSymptom(true)}
-      />
+        {/* Bottom nav — mobile + tablet only */}
+        <AppNav
+          variant="bottom"
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onLogSymptom={() => setShowLogSymptom(true)}
+          phase={phase}
+        />
+      </div>
 
       {/* Modals */}
       <LogPeriodModal

@@ -24,7 +24,7 @@ export function HomeScreen({ phase, cycleDay, settings, today, onLogPeriod }: Ho
   const nextPeriod    = nextPeriodDate(settings.cycleStartDate, settings.cycleLength, today);
 
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-hidden pb-20" id="main-content">
+    <div className="flex-1 overflow-y-auto overflow-x-hidden pb-20 lg:pb-8 w-full lg:max-w-2xl lg:mx-auto" id="main-content">
       {/* Header */}
       <header className="px-5 pt-5">
         <div className="flex justify-between items-start">

@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${dmSans.variable} ${dmSerifDisplay.variable} h-full`}
     >
-      <body className="h-full flex items-center justify-center">
+      <body className="h-full">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

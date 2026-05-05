@@ -24,7 +24,7 @@ export default async function Page() {
 
   return (
     <main
-      className="w-full h-[100dvh] sm:w-[430px] sm:h-[100dvh] sm:max-h-[900px] sm:rounded-3xl overflow-hidden sm:shadow-[0_32px_80px_rgba(0,0,0,0.22),0_0_0_1px_rgba(0,0,0,0.08)]"
+      className="w-full h-[100dvh] overflow-hidden"
       id="main-content"
     >
       <PeriodTrackerShell
