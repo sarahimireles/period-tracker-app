@@ -43,7 +43,7 @@ export function LogSymptomModal({ open, onClose, phase, today, initialData }: Lo
   };
 
   return (
-    <Modal open={open} onClose={onClose} title="Log Symptoms" titleId="log-symptom-title" className="h-[88dvh]">
+    <Modal open={open} onClose={onClose} title="Log Symptoms" titleId="log-symptom-title" className="h-[88dvh] md:h-auto">
 
       {/* Header */}
       <div className="px-5 py-3 flex justify-between items-center border-b border-gray-100">

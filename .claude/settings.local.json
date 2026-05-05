@@ -3,7 +3,11 @@
     "allow": [
       "Read(//Users/edithmireles/.nvm/versions/node/**)",
       "Read(//usr/local/bin/**)",
-      "Bash(brew list *)"
+      "Bash(brew list *)",
+      "Bash(npx tsc *)",
+      "Read(//Users/edithmireles/Workspace/period-tracker-app/**)",
+      "Bash(node_modules/.bin/tsc --noEmit --project .claude/worktrees/ecstatic-lumiere-9e9022/tsconfig.json)",
+      "Bash(bun --version)"
     ]
   }
 }
